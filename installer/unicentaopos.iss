@@ -2,7 +2,7 @@
 ; Generated payload: build/installer/stage (Ant target: installer.windows)
 
 #define MyAppName "uniCenta oPOS"
-#define MyAppVersion "3.82.1"
+#define MyAppVersion "3.82.2"
 #define MyAppPublisher "uniCenta / scanby build"
 #define MyAppURL "https://github.com/scanby/unicenta"
 #define StageDir "..\build\installerpos\stage"

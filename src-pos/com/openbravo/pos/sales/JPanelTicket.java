@@ -544,10 +544,23 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, BeanFac
                 m_jList.setVisible(false);
             }
             
+            // Quantity price tiers depend on the TOTAL units of each product
+            // in the ticket, so recalculate them on every refresh regardless of
+            // how the quantity was changed (keypad, line editor or repeated taps).
+            java.util.Set<String> pricedProducts = new java.util.HashSet<String>();
+            for (TicketLineInfo line : m_oTicket.getLines()) {
+                if (line.getProductID() != null) {
+                    pricedProducts.add(line.getProductID());
+                }
+            }
+            for (String productId : pricedProducts) {
+                applyQuantityPrices(productId);
+            }
+
             // Refresh ticket taxes
             for (TicketLineInfo line : m_oTicket.getLines()) {
                 line.setTaxInfo(taxeslogic.getTaxInfo(line.getProductTaxCategoryID(), m_oTicket.getCustomer()));
-            }  
+            }
         
             // The ticket name
             m_jTicketId.setText(m_oTicket.getName(m_oTicketExt));

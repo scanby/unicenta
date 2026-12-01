@@ -48,7 +48,7 @@ public class AppLocal {
      * the customer display, the installer and the release tag so it is always
      * clear which build is being tested.
      */
-    public static final String APP_BUILD = "3.82.1";
+    public static final String APP_BUILD = "3.82.2";
 
     private static final LocaleResources m_resources;
     
